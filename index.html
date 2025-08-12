@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive Product Grid</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --accent: #2563eb;
+            /* blue */
+            --accent-600: #1e40af;
+            --success: #10b981;
+            --radius: 14px;
+            --gap: 1.25rem;
+            --max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background: linear-gradient(180deg, var(--bg), #eef2ff 100%);
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        header{
+            width: 100%;
+            background-color: var(--success);
+            text-align: center;
+            color: var(--card);
+            padding: 0.55rem 0.6rem;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: var(--max-width);
+            margin-inline: auto;
+            padding: 2.5rem 1rem;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin: 0;
+            letter-spacing: -0.2px;
+        }
+
+        p.lead {
+            margin: 0.9rem 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* Card Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: var(--gap);
+        }
+
+        /* Tablet */
+        @media (min-width: 600px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 992px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+
+        /* Card */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(16, 24, 40, 0.06);
+            transition: transform 300ms cubic-bezier(.2, .9, .3, 1), box-shadow 300ms;
+            display: flex;
+            flex-direction: column;
+            min-height: 380px;
+            border: 1px solid rgba(15, 23, 42, 0.04);
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(16, 24, 40, 0.12);
+            border-color: rgba(37, 99, 235, 0.12);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-body {
+            padding: 1rem 1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex: 1 1 auto;
+        }
+
+        .meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            margin: 0;
+            color: #0f172a;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--accent-600);
+            font-size: 1.42rem;
+        }
+
+        .desc {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.35;
+            margin-top: 0.2rem;
+            flex: 1 1 auto;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.7rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 180ms ease, box-shadow 180ms ease, background 180ms;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: var(--accent-600);
+            box-shadow: 0 10px 24px rgba(30, 64, 175, 0.16);
+        }
+
+        .btn:active {
+            transform: translateY(-1px)
+        }
+
+        .btn:focus {
+            outline: 3px solid rgba(37, 99, 235, 0.12)
+        }
+
+        .badge {
+            font-size: 0.82rem;
+            color: white;
+            background: var(--success);
+            padding: 0.35rem 0.5rem;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        footer{
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+            padding: 0.5rem 0.6rem;
+        }
+
+        /* small adjustments */
+        @media (max-width:420px) {
+            .card img {
+                height: 180px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        Free Shipping
+    </header>
+    
+    <div class="wrap">
+        <div class="header">
+            <div>
+                <h1>Featured Products</h1>
+                <p class="lead">Buy our most popular products with free shipping and 30-day money back guarantee.</p>
+            </div>
+        </div>
+
+        <main>
+            <section class="grid" aria-label="Products">
+
+                <!-- Card 1 -->
+                <article class="card">
+                    <img src="https://plus.unsplash.com/premium_photo-1679513691474-73102089c117?q=80&w=1113&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Aurora Headphones image">
+                    <div class="card-body">
+                        <div class="meta">
+                            <h2 class="title">Aurora Headphones</h2>
+                            <div class="price">$79</div>
+                        </div>
+                        <p class="desc">Comfortable wireless headphones with active noise cancellation and 20h battery
+                            life.</p>
+
+                        <div class="card-footer">
+                            <button class="btn" aria-label="Buy Aurora Headphones">Buy Now</button>
+                            <div style="color:var(--muted);font-size:0.88rem">In stock</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1660844817855-3ecc7ef21f12?q=80&w=786&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Horizon Smartwatch image">
+                    <div class="card-body">
+                        <div class="meta">
+                            <h2 class="title">Horizon Smartwatch</h2>
+                            <div class="price">$149</div>
+                        </div>
+                        <p class="desc">Sleek design smartwatch with heart-rate monitor, GPS and water resistance up to
+                            50m.</p>
+
+                        <div class="card-footer">
+                            <button class="btn" aria-label="Buy Horizon Smartwatch">Buy Now</button>
+                            <div style="color:var(--muted);font-size:0.88rem">Limited</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1526040652367-ac003a0475fe?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Lumen Desk Lamp image">
+                    <div class="card-body">
+                        <div class="meta">
+                            <h2 class="title">Lumen Desk Lamp</h2>
+                            <div class="price">$39</div>
+                        </div>
+                        <p class="desc">Adjustable LED desk lamp with touch controls and warm-to-cool color
+                            temperatures.</p>
+
+                        <div class="card-footer">
+                            <button class="btn" aria-label="Buy Lumen Desk Lamp">Buy Now</button>
+                            <div style="color:var(--muted);font-size:0.88rem">In stock</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1536584754829-12214d404f32?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Nimbus Backpack image">
+                    <div class="card-body">
+                        <div class="meta">
+                            <h2 class="title">Nimbus Backpack</h2>
+                            <div class="price">$59</div>
+                        </div>
+                        <p class="desc">Water-resistant backpack with padded laptop compartment and smart organization
+                            pockets.</p>
+
+                        <div class="card-footer">
+                            <button class="btn" aria-label="Buy Nimbus Backpack">Buy Now</button>
+                            <div style="color:var(--muted);font-size:0.88rem">New</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5 -->
+                <article class="card">
+                    <img src="https://plus.unsplash.com/premium_photo-1666974543981-38c24049910d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Terra Ceramic Mug image">
+                    <div class="card-body">
+                        <div class="meta">
+                            <h2 class="title">Terra Ceramic Mug</h2>
+                            <div class="price">$18</div>
+                        </div>
+                        <p class="desc">Hand-finished ceramic mug that keeps drinks warm and looks great on any desk.
+                        </p>
+
+                        <div class="card-footer">
+                            <button class="btn" aria-label="Buy Terra Ceramic Mug">Buy Now</button>
+                            <div style="color:var(--muted);font-size:0.88rem">In stock</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6 -->
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1589003077984-894e133dabab?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Orbit Bluetooth Speaker image">
+                    <div class="card-body">
+                        <div class="meta">
+                            <h2 class="title">Orbit Bluetooth Speaker</h2>
+                            <div class="price">$89</div>
+                        </div>
+                        <p class="desc">Portable speaker with punchy bass, 12h playtime and USB-C charging.</p>
+
+                        <div class="card-footer">
+                            <button class="btn" aria-label="Buy Orbit Bluetooth Speaker">Buy Now</button>
+                            <div style="color:var(--muted);font-size:0.88rem">Few left</div>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        Copyright &copy; 2025 
+    </footer>
+</body>
+
+</html>
